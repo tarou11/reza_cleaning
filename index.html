@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ミッキーのクリーニング 本店｜秋田市旭南のクリーニング店</title>
+<style>
+  :root {
+    --ink: #1e2227;
+    --sub: #6b7480;
+    --line: #9aa6b2;
+    --paper: #f7f9fb;
+    --accent: #1f3a52;
+    --mincho: "Yu Mincho", "游明朝", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+    --sans: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 2;
+    letter-spacing: 0.08em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-break: strict;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; width: 100%; height: auto; object-fit: cover; }
+
+  /* ---------- FV ---------- */
+  .fv {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    overflow: hidden;
+  }
+  .fv__bg {
+    position: absolute; inset: 0; z-index: -2;
+    background: url("images/01.jpg") center / cover no-repeat;
+  }
+  .fv__brand {
+    position: absolute;
+    top: 56px; left: 56px;
+    writing-mode: vertical-rl;
+    font-size: 0.72rem;
+    letter-spacing: 0.4em;
+    color: #3d5a73;
+  }
+  .fv__copy {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 0 40px 120px;
+  }
+  .fv__catch {
+    writing-mode: vertical-rl;
+    font-family: var(--mincho);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 3.1vw, 2.7rem);
+    line-height: 2.1;
+    letter-spacing: 0.22em;
+    color: #1e2227;
+  }
+  .fv__side {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-end;
+    height: 100%;
+    padding: 140px 24px 40px 0;
+    text-align: right;
+  }
+  .fv__intro {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    font-weight: 500;
+    color: #1e2227;
+    max-width: 300px;
+    text-align: left;
+  }
+  .fv__cta {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 18px 56px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    transition: background-color .5s ease, color .5s ease, letter-spacing .6s ease;
+  }
+  .fv__cta:hover {
+    background: var(--accent);
+    color: #fff;
+    letter-spacing: 0.36em;
+  }
+
+  /* ---------- Sections ---------- */
+  .section { padding: 160px 8vw; }
+  .section__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section--left .section__img { order: 1; }
+  .section--left .section__text { order: 2; }
+  .section--right .section__img { order: 2; }
+  .section--right .section__text { order: 1; }
+
+  .section__label {
+    font-size: 0.72rem;
+    letter-spacing: 0.4em;
+    color: var(--sub);
+    margin-bottom: 18px;
+  }
+  .section__title {
+    font-family: var(--mincho);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.9;
+    letter-spacing: 0.14em;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section__body {
+    font-size: 0.95rem;
+    color: #434a54;
+    line-height: 2.2;
+  }
+  .section__img img {
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 30px 60px -30px rgba(43,47,54,0.25);
+  }
+
+  .section--plain .section__inner { grid-template-columns: 1fr; max-width: 760px; }
+  .section--plain .section__title { border-bottom: none; }
+
+  /* ---------- Voice ---------- */
+  .voice { padding: 120px 8vw; text-align: center; }
+  .voice__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    max-width: 960px;
+    margin: 56px auto 0;
+  }
+  .voice__item {
+    padding: 40px 36px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    font-size: 0.95rem;
+    color: #434a54;
+    line-height: 2.1;
+  }
+  .voice__item span {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+  }
+
+  /* ---------- Access ---------- */
+  .access {
+    padding: 160px 8vw 120px;
+    background: #fff;
+  }
+  .access__inner { max-width: 1100px; margin: 0 auto; }
+  .access__head {
+    font-family: var(--mincho);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    letter-spacing: 0.14em;
+    margin-bottom: 64px;
+    text-align: center;
+  }
+  .access__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .info dl { display: grid; grid-template-columns: 110px 1fr; row-gap: 22px; font-size: 0.92rem; }
+  .info dt { color: var(--sub); }
+  .info dd { color: var(--ink); }
+  .info a { color: var(--accent); }
+  .map-wrap iframe {
+    width: 100%; height: 420px; border: 0; display: block;
+    filter: saturate(0.85);
+  }
+  .map-btn {
+    display: block;
+    margin-top: 20px;
+    width: 100%;
+    padding: 16px 0;
+    text-align: center;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    transition: background-color .5s ease, color .5s ease, letter-spacing .6s ease;
+  }
+  .map-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    letter-spacing: 0.36em;
+  }
+
+  footer {
+    padding: 48px 8vw;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--sub);
+    letter-spacing: 0.2em;
+    background: var(--paper);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .fv {
+      grid-template-columns: 1fr;
+      min-height: 100svh;
+    }
+    .fv__brand { top: 32px; left: 20px; font-size: 0.65rem; }
+    .fv__copy { grid-column: 1; padding: 120px 20px 0 56px; justify-content: flex-start; }
+    .fv__catch { font-size: 2rem; line-height: 2; letter-spacing: 0.18em; }
+    .fv__side {
+      grid-column: 1;
+      padding: 0 24px 56px;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+    .fv__intro { font-size: 0.85rem; line-height: 1.9; }
+    .fv__cta { margin-top: 24px; padding: 14px 36px; }
+
+    .section { padding: 96px 24px; }
+    .section__inner { display: block; }
+    .section__img { margin-bottom: 48px; }
+    .section__img img { aspect-ratio: 4 / 3; }
+
+    .voice { padding: 96px 24px; }
+    .voice__list { grid-template-columns: 1fr; }
+
+    .access { padding: 96px 24px 80px; }
+    .access__grid { grid-template-columns: 1fr; gap: 48px; }
+    .info dl { grid-template-columns: 90px 1fr; font-size: 0.85rem; }
+    .map-wrap iframe { height: 320px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FV -->
+<section class="fv" id="top">
+  <div class="fv__bg" role="img" aria-label="清らかな水が流れ落ちる背景"></div>
+  <p class="fv__brand">ミッキーのクリーニング 本店</p>
+
+  <div class="fv__copy">
+    <h1 class="fv__catch">大切な衣類を、<br>丁寧に仕上げます。</h1>
+  </div>
+
+  <div class="fv__side">
+    <p class="fv__intro">
+      1958年の創業以来、<br>
+      地域の暮らしを支えてきた<br>
+      クリーニング店です。<br>
+      一般衣類から布団まで、<br>
+      お気軽にご相談ください。
+    </p>
+    <a class="fv__cta" href="#access">店舗情報を見る</a>
+  </div>
+</section>
+
+<!-- 企業の強み（左） -->
+<section class="section section--left">
+  <div class="section__inner">
+    <div class="section__img">
+      <img src="images/02.jpg" alt="店内でのクリーニング作業の様子">
+    </div>
+    <div class="section__text">
+      <p class="section__label">STRENGTH</p>
+      <h2 class="section__title">細部まで丁寧に、<br>安心してご利用いただくために。</h2>
+      <p class="section__body">
+        お客様が安心してご利用いただけるよう、細部までこだわって丁寧に仕上げています。
+        技術・配達・接客の全スタッフが高い水準のサービスを目指し、
+        お客様の期待に応えられるよう日々努力を重ねています。
+        工場を備えているため、早くて安く、腕の良い仕上がりをお届けできることも強みです。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 創業者ストーリー（右） -->
+<section class="section section--right">
+  <div class="section__inner">
+    <div class="section__img">
+      <img src="images/03.jpg" alt="仕上げられたシャツとハンガー">
+    </div>
+    <div class="section__text">
+      <p class="section__label">HISTORY</p>
+      <h2 class="section__title">地域の生活に、<br>寄り添い続けて60年以上。</h2>
+      <p class="section__body">
+        1958年、創業者の福岡克正がこの地域でクリーニング店を開業しました。
+        地域のニーズを深く理解し、丁寧な仕上がりと迅速なサービスをモットーに、
+        地元の人々の生活を支えることに情熱を注いできました。
+        品質にこだわり、最新のクリーニング技術を取り入れながら、
+        大切な衣類を守ることを使命に歩んでいます。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- イチオシ（左） -->
+<section class="section section--left">
+  <div class="section__inner">
+    <div class="section__img">
+      <img src="images/04.jpg" alt="丁寧に仕上げられた衣類">
+    </div>
+    <div class="section__text">
+      <p class="section__label">RECOMMEND</p>
+      <h2 class="section__title">丁寧なしみ抜きと、<br>布団の丸洗いが人気です。</h2>
+      <p class="section__body">
+        しみ抜きには定評があり、一般衣類から特殊な衣類まで、幅広くお受けしています。
+        布団の丸洗いは、ダニやカビを防ぎ、アレルギー対策にも役立つと人気のサービスです。
+        洗濯できる衣類はオゾン水を使った洗浄で、除菌効果を高めています。
+        大きな布団など持ち込みが難しいものは、集配サービスもご利用いただけます。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 有ればいいなと思うサービス（画像なし） -->
+<section class="section section--plain">
+  <div class="section__inner">
+    <div class="section__text">
+      <p class="section__label">SERVICE</p>
+      <h2 class="section__title">有ればいいなと思う、衣類保管サービス。</h2>
+      <p class="section__body">
+        お客様の利便性向上を目的として、クリーニング後の衣類を次のシーズンまで預かる「衣類保管サービス」をご提案いたします。
+        コートやダウンジャケットなどのかさばる衣類を預かることで、自宅の収納スペースの確保や衣替えの負担軽減につながります。
+        既存のクリーニングサービスと組み合わせることで、お客様の満足度向上やリピーターの獲得が期待できると考えます。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- お客様の声 -->
+<section class="voice">
+  <p class="section__label">VOICE</p>
+  <h2 class="section__title" style="border-bottom:none;padding-bottom:0;">お客様の声</h2>
+  <div class="voice__list">
+    <div class="voice__item">
+      <span>★★★★</span>
+      受付の方が親切で好感が持てます。仕上がりにも大満足です。
+    </div>
+    <div class="voice__item">
+      <span>★★★★</span>
+      受付の方の愛想がとても良いです。
+    </div>
+    <div class="voice__item">
+      <span>★★★★★</span>
+      とても仕上がりの良いお店です。
+    </div>
+    <div class="voice__item">
+      <span>★★★★★</span>
+      工場を持っているので、早くて安いうえに腕が良いです。
+    </div>
+  </div>
+</section>
+
+<!-- 店舗情報・マップ -->
+<section class="access" id="access">
+  <div class="access__inner">
+    <h2 class="access__head">店舗情報</h2>
+    <div class="access__grid">
+      <div class="info">
+        <dl>
+          <dt>店名</dt><dd>ミッキーのクリーニング 本店</dd>
+          <dt>住所</dt><dd>秋田県秋田市旭南3丁目3-10</dd>
+          <dt>電話</dt><dd>018-823-1933</dd>
+          <dt>定休日</dt><dd>日曜日・祝日</dd>
+          <dt>会社名</dt><dd>株式会社福岡ドライクリーニング</dd>
+          <dt>HP</dt><dd><a href="https://fukuoka-dry.com/" target="_blank" rel="noopener">https://fukuoka-dry.com/</a></dd>
+          <dt>お問い合わせ</dt><dd><a href="https://fukuoka-dry.com/contact/" target="_blank" rel="noopener">お問い合わせフォーム</a></dd>
+        </dl>
+      </div>
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3069.390091724599!2d140.10717337548036!3d39.708415198446076!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f8fc2e36e19eedf%3A0x8cadb3cb42065257!2z44ix56aP5bKh44OJ44Op44Kk44Kv44Oq44O844OL44Oz44KwIOODn-ODg-OCreODvOOBruOCr-ODquODvOODi-ODs-OCsCDmnKzlupc!5e0!3m2!1sja!2sjp!4v1797826945739!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="ミッキーのクリーニング 本店 地図"></iframe>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=秋田県秋田市旭南3丁目3-10" target="_blank" rel="noopener">地図を開く</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 株式会社福岡ドライクリーニング
+</footer>
+
+</body>
+</html>
